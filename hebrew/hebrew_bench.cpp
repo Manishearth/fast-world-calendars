@@ -11,6 +11,8 @@
 #include "hebrew/algorithms/icu.hpp"
 #include "hebrew/algorithms/icu-cached.hpp"
 #include "hebrew/algorithms/benjoffe.hpp"
+#include "hebrew/algorithms/benjoffe_4gates_recurrence.hpp"
+#include "hebrew/algorithms/benjoffe_4gates_table.hpp"
 #include "hebrew/algorithms/hdate.hpp"
 #include "hebrew/algorithms/hdate-cached.hpp"
 #include "hebrew/algorithms/libhdate.hpp"
@@ -92,6 +94,8 @@ BENCHMARK(name);
 
 BENCH(bench_baseline,                        (hebrew_date_t{rd, 0, 0}))
 BENCH(bench_benjoffe_from_rd,                hebrew_benjoffe::from_rd(rd))
+BENCH(bench_benjoffe_4gates_rec_from_rd,     hebrew_benjoffe_4gates_recurrence::from_rd(rd))
+BENCH(bench_benjoffe_4gates_tbl_from_rd,     hebrew_benjoffe_4gates_table::from_rd(rd))
 BENCH(bench_hdate_from_rd,                   hebrew_hdate::from_rd(rd))
 BENCH(bench_hdate_cached_from_rd,            hebrew_hdate_cached::from_rd(rd))
 BENCH(bench_icu_from_rd,                     hebrew_icu::from_rd(rd))

@@ -1,6 +1,8 @@
 #include "hebrew/common.h"
 #include "hebrew/algorithms/_reference.hpp"
 #include "hebrew/algorithms/benjoffe.hpp"
+#include "hebrew/algorithms/benjoffe_4gates_recurrence.hpp"
+#include "hebrew/algorithms/benjoffe_4gates_table.hpp"
 #include "hebrew/algorithms/hdate.hpp"
 #include "hebrew/algorithms/hdate-cached.hpp"
 #include "hebrew/algorithms/libhdate.hpp"
@@ -236,6 +238,8 @@ int main(int argc, char** argv) {
     table_header();
 
     run<hebrew_benjoffe>("benjoffe");
+    run<hebrew_benjoffe_4gates_recurrence>("benjoffe_4gates_rec");
+    run<hebrew_benjoffe_4gates_table>("benjoffe_4gates_tbl");
     run<hebrew_hdate>("hdate");
     run<hebrew_hdate_cached>("hdate_cached");
     run<hebrew_icu>("icu");

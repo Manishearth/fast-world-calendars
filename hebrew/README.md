@@ -7,6 +7,8 @@ Hebrew calendar algorithms, and the tests and benchmarks that compare them.
 | File | Licence |
 |---|---|
 | `benjoffe.hpp` | MIT (stated in the file) |
+| `benjoffe_4gates_recurrence.hpp` | MIT (prototype derived from `benjoffe.hpp` using algebraic Four Gates recurrence) |
+| `benjoffe_4gates_table.hpp` | MIT (prototype derived from `benjoffe.hpp` evaluating Four Gates directly in the shifted week frame) |
 | `_reference.hpp` | MIT (this repository's licence). A test helper that remaps `shapir.hpp` onto the full 32-bit range. |
 
 ## Ports of other people's code

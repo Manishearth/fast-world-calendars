@@ -141,6 +141,8 @@ file(MAKE_DIRECTORY ${ASMSIZE_STUB_DIR})
 # "<header>|<struct>|<tag>" per algorithm.
 set(ASMSIZE_ALGS
     "benjoffe.hpp|hebrew_benjoffe|benjoffe"
+    "benjoffe_4gates_recurrence.hpp|hebrew_benjoffe_4gates_recurrence|benjoffe_4gates_recurrence"
+    "benjoffe_4gates_table.hpp|hebrew_benjoffe_4gates_table|benjoffe_4gates_table"
     "hdate.hpp|hebrew_hdate|hdate"
     "icu.hpp|hebrew_icu|icu"
     "libhdate.hpp|hebrew_libhdate|libhdate"

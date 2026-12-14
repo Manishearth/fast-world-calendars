@@ -13,6 +13,8 @@
 
 #include "hebrew/common.h"
 #include "hebrew/algorithms/benjoffe.hpp"
+#include "hebrew/algorithms/benjoffe_4gates_recurrence.hpp"
+#include "hebrew/algorithms/benjoffe_4gates_table.hpp"
 #include "hebrew/algorithms/hdate.hpp"
 #include "hebrew/algorithms/icu.hpp"
 
@@ -118,6 +120,20 @@ int main() {
         return rd == c.ref_rd_ben;
     });
 
+    uint64_t rec_errs = run_suite("4g_rec   ", cases, [](const Case& c) {
+        hebrew_date_t out = hebrew_benjoffe_4gates_recurrence::add_months(
+            hebrew_date_t{ c.year, c.m_ben, 1 }, c.amount);
+        int32_t rd = hebrew_benjoffe_4gates_recurrence::to_rd(out.year, out.month, out.day);
+        return rd == c.ref_rd_ben;
+    });
+
+    uint64_t tbl_errs = run_suite("4g_tbl   ", cases, [](const Case& c) {
+        hebrew_date_t out = hebrew_benjoffe_4gates_table::add_months(
+            hebrew_date_t{ c.year, c.m_ben, 1 }, c.amount);
+        int32_t rd = hebrew_benjoffe_4gates_table::to_rd(out.year, out.month, out.day);
+        return rd == c.ref_rd_ben;
+    });
+
     uint64_t icu_errs = run_suite("icu      ", cases, [](const Case& c) {
         hebrew_date_t out = hebrew_icu::add_months(
             hebrew_date_t{ c.year, c.m_icu, 1 }, c.amount);
@@ -125,8 +141,9 @@ int main() {
         return rd == c.ref_rd_icu;
     });
 
-    std::printf("result: benjoffe=%llu errors, icu=%llu errors (out of %llu)\n",
-                (unsigned long long)ben_errs, (unsigned long long)icu_errs,
+    std::printf("result: benjoffe=%llu errors, 4g_rec=%llu errors, 4g_tbl=%llu errors, icu=%llu errors (out of %llu)\n",
+                (unsigned long long)ben_errs, (unsigned long long)rec_errs,
+                (unsigned long long)tbl_errs, (unsigned long long)icu_errs,
                 (unsigned long long)N);
-    return (ben_errs == 0 && icu_errs == 0) ? 0 : 1;
+    return (ben_errs == 0 && rec_errs == 0 && tbl_errs == 0 && icu_errs == 0) ? 0 : 1;
 }

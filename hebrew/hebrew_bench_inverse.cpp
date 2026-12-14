@@ -11,6 +11,8 @@
 #include "hebrew/algorithms/icu.hpp"
 #include "hebrew/algorithms/icu-cached.hpp"
 #include "hebrew/algorithms/benjoffe.hpp"
+#include "hebrew/algorithms/benjoffe_4gates_recurrence.hpp"
+#include "hebrew/algorithms/benjoffe_4gates_table.hpp"
 #include "hebrew/algorithms/hdate.hpp"
 #include "hebrew/algorithms/hdate-cached.hpp"
 #include "hebrew/algorithms/libhdate.hpp"
@@ -89,6 +91,8 @@ BENCHMARK(name);
 
 BENCH(bench_baseline,                     int32_t(d.year ^ d.month ^ d.day))
 BENCH(bench_benjoffe_to_rd,   hebrew_benjoffe::to_rd(d.year, d.month, d.day))
+BENCH(bench_benjoffe_4gates_rec_to_rd, hebrew_benjoffe_4gates_recurrence::to_rd(d.year, d.month, d.day))
+BENCH(bench_benjoffe_4gates_tbl_to_rd, hebrew_benjoffe_4gates_table::to_rd(d.year, d.month, d.day))
 BENCH(bench_hdate_to_rd,                  hebrew_hdate::to_rd(d.year, d.month, d.day))
 BENCH(bench_hdate_cached_to_rd,           hebrew_hdate_cached::to_rd(d.year, d.month, d.day))
 BENCH(bench_icu_to_rd,                    hebrew_icu::to_rd(d.year, d.month, d.day))
